@@ -1,0 +1,441 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Force standard cursor to be completely none everywhere (no 'manina' hand cursor) */
+* {
+  cursor: none !important;
+}
+
+.app-container {
+  width: 100vw;
+  height: 100vh;
+  background-color: #1d1d1d;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px; /* small 8px margin as per mockup */
+  user-select: none;
+  font-family: 'Inter', sans-serif;
+  color: #ffffff;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.app-container ::selection {
+  background-color: #4be8f2;
+  color: #1d1d1d;
+}
+
+:root {
+  --safe-margin: 32px;
+}
+
+.logo-placement {
+  position: absolute;
+  top: var(--safe-margin);
+  left: var(--safe-margin);
+  z-index: 40;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #1d1d1d;
+  font-family: 'Inter', sans-serif;
+  color: #ffffff;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Rounded Card Wrapper Style - Margins are small and clean as per mockup. No shadow. */
+.card-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  background-color: #1d1d1d;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Custom advanced spring-like fade in keyframe animations for the typography rows */
+@keyframes elegantStaggerFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(32px) scale(0.97);
+    filter: blur(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.animate-elegant-fade {
+  animation: elegantStaggerFadeIn 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Typography styles to give manual maneuverability without Tailwind */
+.hero-outer-section {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+  box-sizing: border-box;
+}
+
+/* Side-by-side layout supporting left description aligned with logo, and right typography */
+.hero-flex-layout {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-end; /* Dynamic bottom baseline alignment as requested! */
+  padding-left: var(--safe-margin);
+  padding-right: var(--safe-margin);
+  padding-bottom: 72px; /* Extremely spacious and airy bottom margin */
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+/* 15px - 18px Inter-font resume description left text */
+.hero-resume-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.7);
+  max-width: 320px; /* Kept narrow as in your sketch */
+  line-height: 1.6;
+  margin-bottom: 30px; /* Perfectly fine-tunes visually with the baseline of WEBDEV row! */
+  pointer-events: auto;
+  user-select: text;
+  text-align: left;
+}
+
+.hero-container {
+  display: flex;
+  flex-direction: column;
+  gap: 36px; 
+  width: auto;
+  margin-right: 12%; /* Elegant right spacing as seen in your sketch */
+  box-sizing: border-box;
+  pointer-events: auto;
+}
+
+/* Hero Row Interactive Design */
+.hero-row {
+  position: relative;
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start; /* Stays left-aligned inside container */
+  pointer-events: auto;
+  user-select: none;
+  box-sizing: border-box;
+}
+
+/* Organic indentation staggering from left edge of container */
+.row-indent-1 { padding-left: 0; }
+.row-indent-2 { padding-left: 20px; }
+.row-indent-3 { padding-left: 10px; }
+.row-indent-4 { padding-left: 30px; }
+
+@media (max-width: 1600px) {
+  .hero-container {
+    gap: 28px;
+    margin-right: 8%;
+  }
+}
+
+@media (max-width: 1200px) {
+  .hero-container {
+    gap: 22px;
+    margin-right: 4%;
+  }
+  .row-indent-2 { padding-left: 12px; }
+  .row-indent-3 { padding-left: 6px; }
+  .row-indent-4 { padding-left: 18px; }
+}
+
+@media (max-width: 1024px) {
+  /* Under 1024px we stack vertically because there is not enough side-by-side room */
+  .hero-outer-section {
+    position: absolute;
+    top: 80px; /* Leave space for logo */
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: calc(100% - 80px);
+  }
+
+  .hero-flex-layout {
+    position: static;
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    align-items: flex-start;
+    padding-bottom: var(--safe-margin);
+    gap: 32px;
+    height: 100%;
+    width: 100%;
+  }
+
+  .hero-container {
+    margin-right: 0;
+    gap: 16px;
+    margin-bottom: 24px;
+    width: 100%;
+  }
+
+  .hero-row {
+    justify-content: flex-start;
+    padding-left: var(--safe-margin);
+    padding-right: var(--safe-margin);
+  }
+
+  .row-indent-1, .row-indent-2, .row-indent-3, .row-indent-4 {
+    padding-left: 0 !important;
+  }
+
+  .hero-resume-text {
+    margin-left: var(--safe-margin);
+    margin-right: var(--safe-margin);
+    margin-bottom: var(--safe-margin);
+    max-width: 85%;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-container {
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .hero-resume-text {
+    font-size: 14px;
+    max-width: 100%;
+  }
+}
+
+/* Row Content Wrapper */
+.row-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* When hovering a row, translate it slightly */
+.hero-row:hover .row-wrapper {
+  transform: translateX(24px);
+}
+
+/* Primary text in Inter Light (fontweight: 200) */
+.hero-main-text {
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 200;
+  font-family: 'Inter', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  font-size: 10.5rem; /* Increased typographic point! */
+  line-height: 0.85;
+  white-space: nowrap;
+  display: inline-block; /* Allows individual transform rendering for left-glyph rows */
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), color 0.4s ease;
+}
+
+.hero-row:hover .hero-main-text {
+  color: #ffffff;
+}
+
+/* Response for screens */
+@media (max-width: 1600px) {
+  .hero-main-text {
+    font-size: 8.8rem;
+  }
+}
+@media (max-width: 1200px) {
+  .hero-main-text {
+    font-size: 7.2rem;
+  }
+}
+@media (max-width: 900px) {
+  .hero-main-text {
+    font-size: 5.2rem;
+  }
+}
+@media (max-width: 600px) {
+  .hero-main-text {
+    font-size: 3.2rem;
+  }
+}
+
+/* Side accessory glyphs - even more light (font weight 100), reveals smoothly on hover */
+.hero-glyph-left, .hero-glyph-right {
+  font-family: 'Inter', sans-serif;
+  font-weight: 100;
+  color: #4be8f2;
+  opacity: 0;
+  font-size: 9.2rem; /* Stays in proportion with increased font-size */
+  line-height: 0.85;
+  white-space: nowrap;
+  transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (max-width: 1600px) {
+  .hero-glyph-left, .hero-glyph-right { font-size: 7.8rem; }
+}
+@media (max-width: 1200px) {
+  .hero-glyph-left, .hero-glyph-right { font-size: 6.4rem; }
+}
+@media (max-width: 900px) {
+  .hero-glyph-left, .hero-glyph-right { font-size: 4.6rem; }
+}
+@media (max-width: 600px) {
+  .hero-glyph-left, .hero-glyph-right { font-size: 2.8rem; }
+}
+
+/* Left Glyph specific offsets - Anchored exactly to the left of each text row for beautiful unity */
+.hero-glyph-left {
+  position: absolute;
+  right: 100%;
+  margin-right: 32px;
+  left: auto;
+  transform: translateX(16px) scale(0.92);
+}
+
+.hero-row:hover .hero-glyph-left {
+  opacity: 0.45;
+  transform: translateX(0) scale(1);
+}
+
+/* Right Glyph specific offsets */
+.hero-glyph-right {
+  position: absolute;
+  left: 100%;
+  margin-left: 32px;
+  transform: translateX(-16px) scale(0.92);
+}
+
+.hero-row:hover .hero-glyph-right {
+  opacity: 0.45;
+  transform: translateX(0) scale(1);
+}
+
+@media (max-width: 1024px) {
+  .hero-glyph-left {
+    margin-right: 16px;
+  }
+  .hero-glyph-right {
+    margin-left: 16px;
+  }
+}
+
+/* Scrollable main panel above the WebGL background */
+.scroll-container-pane {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  pointer-events: auto !important; /* Extremely important to capture scrolling, hover and click events! */
+  z-index: 10;
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
+  /* Hide standard scrollbar for extreme cinematic focus */
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE 10+ */
+}
+
+.scroll-container-pane::-webkit-scrollbar {
+  display: none; /* Safari and Chrome */
+}
+
+/* Snap alignment setups for cinematic layout flow */
+.hero-scroll-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+#projects-section-container {
+  /* Container itself does not snap; nested project-snap-anchor child divs handle individual cards snapping */
+  scroll-snap-align: none;
+}
+
+.project-snap-anchor {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+#contact-footer-section {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* Designer statement text on the left */
+.designer-statement-text {
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
+  font-size: 20px;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 2.3;
+  text-align: left;
+  letter-spacing: -0.01em;
+}
+
+@media (max-width: 1024px) {
+  .designer-statement-text {
+    font-size: 16px;
+    line-height: 2.0;
+  }
+}
+
+/* Beautiful underlines on each text segment */
+.underlined-line {
+  display: inline;
+  background-image: linear-gradient(to right, rgba(75, 232, 242, 0.35) 100%, transparent 100%);
+  background-position: 0 1.95em;
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+  padding-bottom: 3px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Project card element styling */
+.sticky-card-element {
+  position: relative;
+  will-change: transform;
+}
+
+
